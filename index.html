@@ -1,0 +1,1869 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <title>LAW ASPIRANTS CBT MOCK</title>
+    <!-- Tailwind CSS for high quality design token styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <style>
+        html {
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            overflow-x: hidden;
+            min-height: 100dvh;
+            line-height: 1.5;
+        }
+
+        img {
+            pointer-events: none;
+            max-width: 100%;
+            height: auto;
+        }
+
+        #main-content,
+        header,
+        main,
+        section,
+        aside {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        #question-panel,
+        #sidebar {
+            min-width: 0;
+        }
+
+        #options-container > div {
+            word-break: break-word;
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                flex-direction: column;
+            }
+
+            #sidebar {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header > .max-w-7xl {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            header > .max-w-7xl > div:last-child {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            #candidate-name-input {
+                width: min(100%, 14rem);
+            }
+        }
+        /* Custom scrollbar to keep layout clean */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        @media screen and (max-width: 480px) {
+            body {
+                min-height: 100dvh;
+            }
+
+            header .max-w-7xl {
+                padding: 0.75rem 0.75rem 1rem;
+            }
+
+            header h1 {
+                font-size: 0.95rem;
+                line-height: 1.2;
+            }
+
+            header p {
+                font-size: 0.62rem;
+                letter-spacing: 0.04em;
+            }
+
+            header > .max-w-7xl > div:last-child {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0.75rem;
+                align-self: stretch;
+            }
+
+            nav > .max-w-7xl {
+                padding: 0.5rem 0.75rem;
+            }
+
+            nav > .max-w-7xl > div:last-child {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            nav button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            main {
+                padding: 0.75rem;
+                height: auto;
+                min-height: calc(100dvh - 180px);
+                overflow: visible;
+            }
+
+            section {
+                overflow: visible;
+            }
+
+            #question-text {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            #options-container > div {
+                padding: 0.75rem;
+            }
+
+            #btn-prev,
+            #btn-next,
+            #btn-submit {
+                width: 100%;
+            }
+
+            #btn-submit {
+                margin-top: 0.25rem;
+            }
+
+            #candidate-name-input {
+                font-size: 0.95rem;
+            }
+            /* Ensure result matrix is readable on narrow screens: allow horizontal scroll and smaller table layout */
+            #results-modal .bg-white {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            #results-modal table {
+                min-width: 560px;
+                font-size: 0.78rem;
+                border-collapse: separate;
+            }
+
+            #results-modal th, #results-modal td {
+                padding: 0.5rem 0.6rem;
+            }
+
+            /* Make subject rows display as compact cards when very narrow */
+            @media screen and (max-width: 380px) {
+                #results-modal table { min-width: 480px; }
+                #results-modal td, #results-modal th { font-size: 0.72rem; }
+            }
+        }
+
+        /* Android / small phone specific optimizations */
+        @media screen and (max-width: 420px), (max-device-width: 420px) and (pointer: coarse) {
+            header { position: relative; padding: 0.5rem 0; }
+            header .max-w-7xl { padding-left: 0.75rem; padding-right: 0.75rem; }
+            header .h-10 { width: 40px; height: 40px; }
+            header input#candidate-name-input { width: 160px; font-size: 0.9rem; }
+
+            /* Make timer compact and pinned to header for quick glance */
+            #timer-box { position: absolute; right: 0.75rem; top: 0.75rem; min-width: 84px; padding: 0.25rem 0.5rem; }
+            #timer-display { font-size: 0.95rem; font-weight: 700; }
+
+            /* Stack main content vertically and hide the sidebar grid to save space */
+            main { flex-direction: column; gap: 0.75rem; padding: 0.5rem; }
+            #sidebar { display: none; }
+            #question-panel { padding: 0.9rem; }
+
+            /* Make option buttons larger and easier to tap */
+            #options-container > div { padding: 0.9rem; border-radius: 0.65rem; font-size: 1rem; }
+            #options-container span.text-sm { font-size: 0.98rem !important; }
+
+            /* Navigation buttons full width and stacked */
+            #btn-prev, #btn-next, #btn-submit { width: 100%; display: block; margin-bottom: 0.5rem; }
+
+            /* Make grid of question numbers horizontally scrollable */
+            #grid-container { display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px; }
+            #grid-container button { min-width: 44px; height: 44px; }
+
+            /* Improve subject tab touch targets */
+            #subject-tabs-container button { padding: 0.5rem 0.75rem; font-size: 0.78rem; }
+
+            /* Ensure explanation area reads well on phones */
+            #explanation-container { font-size: 0.95rem; padding: 0.8rem; }
+        }
+
+    </style>
+
+</head>
+<body class="bg-slate-100 text-slate-800 flex flex-col min-h-screen select-none">
+
+    <!-- Header: JAMB-style top bar with candidate name -->
+    <header class="w-full bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 bg-gradient-to-br from-blue-700 to-amber-500 rounded-md flex items-center justify-center text-white font-black">JA</div>
+                <div>
+                    <div class="text-xs text-slate-500">Official Mock</div>
+                    <div class="text-lg font-extrabold text-slate-800">LAW ASPIRANTS CBT MOCK</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <div class="text-xs text-slate-500">Candidate</div>
+                    <div id="header-candidate-name" class="font-bold text-slate-800">Candidate</div>
+                </div>
+                <input id="candidate-name-input" placeholder="Enter name" class="px-3 py-2 border rounded-lg text-sm text-slate-700 w-56 focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                <button onclick="showHistory()" class="ml-2 px-3 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold">History</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hidden profile display used elsewhere -->
+    <div class="hidden" id="profile-name-display">Candidate</div>
+
+    <div id="main-content" class="w-full">
+        <!-- Calculator removed from top UI (kept hidden placeholder for JS compatibility) -->
+        <div id="calculator-widget" style="display:none">
+            <div id="calc-screen">0</div>
+        </div>
+
+        <!-- Subject tabs (generated dynamically) -->
+        <div class="w-full bg-transparent border-b border-slate-100 py-3">
+            <div class="max-w-7xl mx-auto px-4">
+                <div id="subject-tabs-container" class="flex gap-2 items-center overflow-x-auto pb-2"></div>
+            </div>
+        </div>
+
+        <!-- Custom CBT Modal Overlays (Prevent raw dialog alerts) -->
+        <!-- Main exam area (left: question, right: controls/grid) -->
+        <main class="w-full max-w-7xl mx-auto px-4 py-6 flex gap-6">
+            <section id="question-panel" class="flex-1 bg-white rounded-xl shadow-sm p-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span id="current-subject-badge" class="inline-block px-3 py-1 rounded-full bg-amber-500 text-blue-900 font-bold text-xs">Subject</span>
+                        <div id="question-progress-count" class="text-slate-600 text-sm font-semibold">Question 1 of 15</div>
+                    </div>
+                    <div id="timer-box" class="px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-center min-w-[96px]">
+                        <div id="timer-display" class="text-sm font-bold text-slate-800">20:00</div>
+                    </div>
+                </div>
+
+
+                <div id="question-text" class="mt-4 text-sm text-slate-800 leading-relaxed"></div>
+
+                <div id="options-container" class="mt-4 space-y-3"></div>
+
+                <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
+                    <div>Progress: <span id="global-progress-percent">0%</span></div>
+                    <div class="italic">Keep going — you can review answers after submission</div>
+                </div>
+
+                <div id="explanation-container" class="mt-4 hidden bg-slate-50 border border-slate-200 rounded-lg p-4">
+                    <div class="text-sm font-semibold text-slate-700 mb-2">Explanation & Correction</div>
+                    <div id="explanation-text" class="text-sm text-slate-700 leading-relaxed"></div>
+                </div>
+
+                <div class="mt-6 flex items-center gap-3">
+                    <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2 bg-slate-200 rounded-lg">Previous</button>
+                    <button id="btn-next" onclick="nextQuestion()" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Next</button>
+                    <div class="ml-auto">
+                        <button id="btn-submit" onclick="submitExam()" class="px-4 py-2 bg-emerald-600 text-white rounded-lg">Submit</button>
+                    </div>
+                </div>
+            </section>
+
+            <aside id="sidebar" class="w-80">
+                <div class="bg-white rounded-xl shadow-sm p-4">
+                    <div id="answered-badge" class="text-sm font-bold text-slate-700">0/50 Answered</div>
+                    <div id="grid-container" class="grid grid-cols-5 gap-2 mt-4"></div>
+                </div>
+            </aside>
+        </main>
+    <div id="custom-modal-overlay" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <!-- Dialog structure -->
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden transform scale-95 transition-transform duration-200">
+            <!-- Modal Body -->
+            <div class="p-6 text-center space-y-4">
+                <div id="modal-icon-container" class="h-16 w-16 bg-blue-100 text-blue-600 rounded-full mx-auto flex items-center justify-center">
+                    <span id="modal-icon" class="material-icons text-3xl">info</span>
+                </div>
+                <h3 id="modal-title" class="text-xl font-bold text-slate-800">CBT System Information</h3>
+                <p id="modal-message" class="text-sm text-slate-600 leading-relaxed">
+                    Default system notification message.
+                </p>
+            </div>
+            <!-- Modal Actions -->
+            <div id="modal-footer" class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex gap-3 justify-end">
+                <button id="modal-btn-cancel" onclick="closeModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200 rounded-lg transition">Cancel</button>
+                <button id="modal-btn-action" class="px-4 py-2 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow transition">Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Backdrop Info Panel Modal -->
+    <div id="instructions-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-blue-800 text-white px-6 py-4 flex justify-between items-center">
+                <span class="font-bold flex items-center gap-1"><span class="material-icons text-sm">settings_suggest</span> SYSTEM INSTRUCTIONS & HOTKEYS</span>
+                <button onclick="closeInstructions()" class="text-white hover:opacity-80 transition"><span class="material-icons">close</span></button>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-slate-700">
+                <p class="font-semibold text-blue-800">You are configured with the standard JAMB UTME Keyboard Shortkey shortcuts for high efficiency:</p>
+                <ul class="space-y-2 list-disc pl-5">
+                    <li><strong>[A], [B], [C], [D]</strong> — Choose corresponding option for the current question</li>
+                    <li><strong>[P]</strong> — Navigate to the <em>Previous</em> Question</li>
+                    <li><strong>[N]</strong> — Navigate to the <em>Next</em> Question</li>
+                    <li><strong>[S]</strong> — Launch <em>Submit</em> Dialog confirmation</li>
+                    <li><strong>[C]</strong> — Toggle <em>Calculator</em> display widget</li>
+                    <li><strong>[H]</strong> — Toggle this <em>Help / Instructions</em> screen</li>
+                </ul>
+                <p class="text-xs bg-amber-50 border border-amber-200 p-2 text-amber-900 rounded-lg">
+                    <strong>Note:</strong> Double-clicking or hitting Submit immediately saves your session. Auto-submission will execute exactly at 00:00!
+                </p>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 text-right">
+                <button onclick="closeInstructions()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-lg transition shadow">Got It</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam History Modal -->
+    <div id="history-modal" class="hidden fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-blue-800 text-white px-6 py-4 flex justify-between items-center">
+                <span class="font-bold flex items-center gap-1"><span class="material-icons text-sm">history</span> MY EXAM HISTORY</span>
+                <button onclick="closeHistory()" class="text-white hover:opacity-80 transition"><span class="material-icons">close</span></button>
+            </div>
+            <div class="p-6">
+                <p class="text-sm text-slate-600 mb-4">Your saved mock attempts are listed here. Open any one to review the corrections and answers.</p>
+                <div id="history-list" class="space-y-3 max-h-[60vh] overflow-y-auto"></div>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 text-right">
+                <button onclick="closeHistory()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-lg transition shadow">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Post-Exam Review and Assessment Modal Overlay -->
+    <div id="results-modal" class="hidden fixed inset-0 bg-slate-900/90 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl border border-slate-200 overflow-hidden my-8">
+            <div class="bg-blue-800 text-white p-6 text-center border-b-4 border-amber-500">
+                <span class="bg-amber-400 text-blue-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-2 inline-block">Official Result Sheet</span>
+                <h2 class="text-2xl font-black">UTME CBT SYSTEM REPORT</h2>
+                <p class="text-xs text-blue-200 mt-1">Joint Admissions and Matriculation Board (National Mock Exam Portal)</p>
+            </div>
+            
+            <div class="p-6 space-y-6">
+                <!-- Score summary banner card -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    <div class="text-center md:text-left">
+                        <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Candidate Grade</span>
+                        <h4 id="results-candidate-name" class="text-lg font-bold text-slate-800 leading-tight">Candidate</h4>
+                        <p class="text-xs text-slate-500">No: 202610485902JA</p>
+                    </div>
+                    <div class="text-center border-y md:border-y-0 md:border-x border-slate-200 py-3 md:py-0">
+                        <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Aggregate Score</span>
+                        <div class="text-3xl font-black text-blue-700" id="results-total-score">0 / 400</div>
+                        <p class="text-xs text-slate-500" id="results-percent-score">0% Score</p>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Time Invested</span>
+                        <div class="text-xl font-bold text-slate-800" id="results-time-elapsed">00:00</div>
+                        <p class="text-xs text-slate-500">of 20 minutes allocated</p>
+                    </div>
+                </div>
+
+                <!-- Subject-by-Subject analysis table visualizer -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider mb-2">Subject Performance Matrix</h3>
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                                    <th class="p-3">Subject Name</th>
+                                    <th class="p-3 text-center">Questions</th>
+                                    <th class="p-3 text-center">Correct Answers</th>
+                                    <th class="p-3 text-right">Accuracy Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-table-body" class="divide-y divide-slate-100 text-slate-700 font-medium">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Action Button Controls -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="startReviewMode()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-1.5">
+                        <span class="material-icons">visibility</span> REVIEW EXAM CORRECTIONS
+                    </button>
+                    <button onclick="resetExamState()" class="flex-1 bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-1.5">
+                        <span class="material-icons">replay</span> RESTART EXPERIMENT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const candidateNameInput = document.getElementById('candidate-name-input');
+        const profileNameElements = [
+            document.getElementById('profile-name-display'),
+            document.getElementById('header-candidate-name'),
+            document.getElementById('results-candidate-name')
+        ].filter(Boolean);
+
+        function updateCandidateNameDisplay() {
+            const enteredName = (candidateNameInput?.value || '').trim();
+            const displayName = enteredName || 'Candidate';
+            profileNameElements.forEach((element) => {
+                if (element) {
+                    element.textContent = displayName;
+                }
+            });
+            localStorage.setItem('candidateName', displayName);
+        }
+
+        if (candidateNameInput) {
+            const savedName = localStorage.getItem('candidateName');
+            if (savedName) {
+                candidateNameInput.value = savedName;
+            }
+            candidateNameInput.addEventListener('input', updateCandidateNameDisplay);
+            candidateNameInput.addEventListener('change', updateCandidateNameDisplay);
+            updateCandidateNameDisplay();
+        }
+
+        const TOTAL_QUESTIONS = 50;
+        const MARKS_PER_QUESTION = 8;
+        const MAX_EXAM_SCORE = TOTAL_QUESTIONS * MARKS_PER_QUESTION;
+
+        // Utility: Fisher-Yates shuffle
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+        }
+
+        // Shuffle questions within each subject while preserving subject counts
+        function shuffleWithinSubjects() {
+            // Compute counts per subject from current SUBJECTS mapping (if present)
+            const counts = SUBJECTS.map(s => (s.end - s.start + 1));
+            const newArr = [];
+            let readPos = 0;
+            for (let si = 0; si < SUBJECTS.length; si++) {
+                const count = counts[si];
+                const slice = QUESTIONS_DATABASE.slice(readPos, readPos + count).map(q => ({...q}));
+                shuffleArray(slice);
+                // update subjectIndex inside shuffled slice
+                slice.forEach((q, idx) => q.subjectIndex = idx + 1);
+                newArr.push(...slice);
+                readPos += count;
+            }
+            // Replace QUESTIONS_DATABASE elements in-place so other references remain valid
+            for (let i = 0; i < newArr.length; i++) {
+                QUESTIONS_DATABASE[i] = newArr[i];
+            }
+            // Update SUBJECTS start/end indices to match contiguous blocks
+            let start = 0;
+            SUBJECTS.forEach((s, idx) => {
+                const cnt = counts[idx];
+                s.start = start;
+                s.end = start + cnt - 1;
+                start = s.end + 1;
+            });
+        }
+
+        // High quality full 50 questions database covering Use of English, Lit-in-English, Government, CRS
+        const QUESTIONS_DATABASE = [
+            // SUBJECT: Use of English (1-15)
+            {
+                id: 1,
+                subject: "English",
+                subjectIndex: 1,
+                question: "The director, as well as his technical consultants and executive board members, _______ expected to attend the commissioning of the mega refinery project in Lagos.",
+                options: [
+                    "were initially",
+                    "is strictly",
+                    "are officially",
+                    "have been recently"
+                ],
+                correct: 1,
+                explanation: "Under the rules of grammatical concord, parenthetical clauses introduced by phrases such as 'as well as', 'along with', or 'in addition to' do not change the number of the main subject. The true subject is 'The director' (singular), which mandates the singular verb 'is strictly'."
+            },
+            {
+                id: 2,
+                subject: "English",
+                subjectIndex: 2,
+                question: "Choose the option nearest in meaning to the underlined word:<br><br>The defense attorney’s defense argument was completely <strong><u>specious</u></strong>, though it successfully bewildered the undisciplined members of the jury.",
+                options: [
+                    "unassailable and meticulous",
+                    "misleadingly plausible but fallacious",
+                    "unusually profound and convincing",
+                    "redundant and incoherent"
+                ],
+                correct: 1,
+                explanation: "The word 'specious' describes something that looks correct, attractive, or plausible on the surface, but is actually false or hollow. Thus, 'misleadingly plausible but fallacious' is nearest in meaning."
+            },
+            {
+                id: 3,
+                subject: "English",
+                subjectIndex: 3,
+                question: "Choose the option opposite in meaning to the underlined word:<br><br>The national assembly's implementation of economic cuts was intended to cure the central economy of its <strong><u>chronic</u></strong> hyper-inflationary deficit.",
+                options: [
+                    "recurrent",
+                    "persistent",
+                    "temporary",
+                    "acute"
+                ],
+                correct: 2,
+                explanation: "The word 'chronic' refers to something of long-standing, recurring, or persistent duration. Its opposite is 'temporary' or transient."
+            },
+            {
+                id: 4,
+                subject: "English",
+                subjectIndex: 4,
+                question: "Neither the rebellious student union executives nor the Vice Chancellor of the institution _______ prepared to shift positions during the conciliation talks.",
+                options: [
+                    "appear to be",
+                    "is currently",
+                    "are fully",
+                    "were seen"
+                ],
+                correct: 1,
+                explanation: "When correlative conjunctions 'neither... nor' connect subjects of different numbers, proximity concord dictates that the verb must agree with the subject closest to it. Here, the closest subject is 'the Vice Chancellor' (singular), so the singular verb 'is currently' is correct."
+            },
+            {
+                id: 5,
+                subject: "English",
+                subjectIndex: 5,
+                question: "The unexpected and rigorous forensic audit of the parastatal's balance sheets sparked extreme _______ within the executive board.",
+                options: [
+                    "trepidation",
+                    "nonchalance",
+                    "composure",
+                    "aplomb"
+                ],
+                correct: 0,
+                explanation: "'Trepidation' means a feeling of fear, agitation, or dread about something that may happen. This perfectly fits the scenario of corrupt executives facing an unexpected audit."
+            },
+            {
+                id: 6,
+                subject: "English",
+                subjectIndex: 6,
+                question: "Choose the option nearest in meaning to the underlined word:<br><br>He was known to be a highly <strong><u>fastidious</u></strong> researcher who spent weeks cross-referencing his bibliographical references.",
+                options: [
+                    "lazy",
+                    "careless",
+                    "scrupulous",
+                    "audacious"
+                ],
+                correct: 2,
+                explanation: "'Fastidious' means showing or demanding excessive delicacy, extreme care, and attention to detail. This makes 'scrupulous' the closest synonym."
+            },
+            {
+                id: 7,
+                subject: "English",
+                subjectIndex: 7,
+                question: "Choose the option opposite in meaning to the underlined word:<br><br>The political candidate responded to the media allegations with structured, <strong><u>trenchant</u></strong> counter-arguments that silenced his critics.",
+                options: [
+                    "feeble and superficial",
+                    "incisive and sharp",
+                    "combative and bold",
+                    "eloquent and articulate"
+                ],
+                correct: 0,
+                explanation: "'Trenchant' means vigorous, sharp, incisive, and highly effective. The opposite of a sharp, effective argument is one that is 'feeble and superficial'."
+            },
+            {
+                id: 8,
+                subject: "English",
+                subjectIndex: 8,
+                question: "If the central bank _______ the scope of the global financial squeeze earlier, it would have designed buffers to shield local currency valuation.",
+                options: [
+                    "anticipated",
+                    "had anticipated",
+                    "anticipates",
+                    "has anticipated"
+                ],
+                correct: 1,
+                explanation: "This is a third conditional sentence expressing a hypothetical situation in the past and its past result. This structure mandates the past perfect tense ('had anticipated') in the condition clause."
+            },
+            {
+                id: 9,
+                subject: "English",
+                subjectIndex: 9,
+                question: "The newly deployed chief superintendent of police declared that his anti-corruption policy was totally _______.",
+                options: [
+                    "inflexible",
+                    "disingenuous",
+                    "sacrosanct",
+                    "capricious"
+                ],
+                correct: 2,
+                explanation: "'Sacrosanct' means regarded as too important or valuable to be interfered with or violated. This matches the tone of an absolute anti-corruption declaration."
+            },
+            {
+                id: 10,
+                subject: "English",
+                subjectIndex: 10,
+                question: "By the time the National Universities Commission concludes its physical facilities verification exercise next year, our department _______ for eighteen months.",
+                options: [
+                    "is being suspended",
+                    "will have been suspended",
+                    "had been suspended",
+                    "was suspended"
+                ],
+                correct: 1,
+                explanation: "The future perfect continuous tense ('will have been suspended') is required to describe an action that will continue up until a specific point in the future."
+            },
+            {
+                id: 11,
+                subject: "English",
+                subjectIndex: 11,
+                question: "Select the option that carries the correct stress pattern for the word: <strong>CONTROVERSY</strong>",
+                options: [
+                    "con-TRO-ver-sy",
+                    "CON-tro-ver-sy",
+                    "con-tro-VER-sy",
+                    "con-tro-ver-SY"
+                ],
+                correct: 1,
+                explanation: "The primary stress in 'controversy' (noun) traditionally falls on the first syllable: **CON**-tro-ver-sy."
+            },
+            {
+                id: 12,
+                subject: "English",
+                subjectIndex: 12,
+                question: "Select the option that carries the correct stress pattern for the word: <strong>EPITOME</strong>",
+                options: [
+                    "E-pi-tome",
+                    "e-PI-to-me",
+                    "e-pi-TO-me",
+                    "e-pi-to-ME"
+                ],
+                correct: 1,
+                explanation: "The four-syllable word 'epitome' places its primary stress on the second syllable: e-**PI**-to-me."
+            },
+            {
+                id: 13,
+                subject: "English",
+                subjectIndex: 13,
+                question: "Select the option that carries the correct stress pattern for the word: <strong>INDIGENT</strong> (Noun/Adjective)",
+                options: [
+                    "IN-di-gent",
+                    "in-DI-gent",
+                    "in-di-GENT",
+                    "none of the above"
+                ],
+                correct: 0,
+                explanation: "The three-syllable word 'indigent' (meaning poor/needy) is stressed on its first syllable: **IN**-di-gent."
+            },
+            {
+                id: 14,
+                subject: "English",
+                subjectIndex: 14,
+                question: "Select the option that carries the correct stress pattern for the word: <strong>DEMOCRATIZATION</strong>",
+                options: [
+                    "de-mo-cra-ti-za-TION",
+                    "de-mo-cra-ti-ZA-tion",
+                    "de-mo-CRA-ti-za-tion",
+                    "DE-mo-cra-ti-za-tion"
+                ],
+                correct: 1,
+                explanation: "Words ending with the suffix '-tion' almost always take primary stress on the penultimate (second to last) syllable. For 'democratization', this is the sixth syllable: de-mo-cra-ti-**ZA**-tion."
+            },
+            {
+                id: 15,
+                subject: "English",
+                subjectIndex: 15,
+                question: "Select the option that carries the correct stress pattern for the word: <strong>ADMINISTRATIVE</strong>",
+                options: [
+                    "ad-mi-nis-TRA-tive",
+                    "ad-MI-nis-tra-tive",
+                    "AD-mi-nis-tra-tive",
+                    "ad-mi-nis-tra-TIVE"
+                ],
+                correct: 1,
+                explanation: "The primary stress in 'administrative' falls on the second syllable: ad-**MI**-nis-tra-tive."
+            },
+
+            // SUBJECT: Literature-in-English (16-27) - Replaced with user-supplied items
+            {
+                id: 16,
+                subject: "Literature",
+                subjectIndex: 1,
+                question: "Imagine a theatrical scene where a character steps away from an active conversation on stage to voice a brief, raw emotional reaction directly to the audience. By theatrical convention, the other actors remain frozen or oblivious to this interjection. Structurally, this specific technique is identified as:",
+                options: [
+                    "An aside",
+                    "A monologue",
+                    "An apostrophe",
+                    "An interior monologue"
+                ],
+                correct: 0,
+                explanation: "An aside is a brief remark by a character directed to the audience, while other characters on stage remain unaware."
+            },
+            {
+                id: 17,
+                subject: "Literature",
+                subjectIndex: 2,
+                question: "Analyze the structural sound patterns within the following creative sentence: 'The dense, dark, damp dungeon drove the desperate dog distraught.' Which specific arrangement of auditory literary devices gives this line its heavy, rhythmic texture?",
+                options: [
+                    "Alliteration, Assonance, and Consonance",
+                    "Alliteration, Cacophony, and Onomatopoeia",
+                    "Onomatopoeia, Oxymoron, and Pathos",
+                    "Personification, Cacophony, and Hyperbole"
+                ],
+                correct: 0,
+                explanation: "The repeated initial consonant sounds and vowel/ consonant patterns create alliteration, assonance, and consonance working together."
+            },
+            {
+                id: 18,
+                subject: "Literature",
+                subjectIndex: 3,
+                question: "When evaluating Aristotelian dramatic theory, a tragic protagonist’s catastrophic downfall is fundamentally driven by a critical miscalculation or an internal psychological vulnerability rather than systemic evil. This defining feature is known as:",
+                options: [
+                    "Hubris",
+                    "Hamartia",
+                    "Catharsis",
+                    "Nemesis"
+                ],
+                correct: 1,
+                explanation: "Hamartia refers to the tragic flaw or error in judgment that leads to the protagonist's downfall."
+            },
+            {
+                id: 19,
+                subject: "Literature",
+                subjectIndex: 4,
+                question: "If a poet structures a long narrative using unrhymed lines that strictly adhere to a steady five-beat iambic meter (iambic pentameter), the structural composition is classified as:",
+                options: [
+                    "Free verse",
+                    "Blank verse",
+                    "Ballad metre",
+                    "Heroic couplet"
+                ],
+                correct: 1,
+                explanation: "Blank verse is unrhymed iambic pentameter, commonly used in dramatic and narrative poetry."
+            },
+            {
+                id: 20,
+                subject: "Literature",
+                subjectIndex: 5,
+                question: "In long-form prose fiction, when an author utilizes a detached, third-person narrative voice that possesses unrestricted access to the internal motivations, hidden pasts, and future destinies of every character, they are employing which point of view?",
+                options: [
+                    "First-person protagonist",
+                    "Third-person limited",
+                    "Third-person omniscient",
+                    "Objective dramatic"
+                ],
+                correct: 2,
+                explanation: "Third-person omniscient gives the narrator full access to all characters' thoughts and backgrounds."
+            },
+            {
+                id: 21,
+                subject: "Literature",
+                subjectIndex: 6,
+                question: "Contrast the mechanical functions of substitution tropes. Which of the following expressions exemplifies a pure Synecdoche by using an actual anatomical or physical segment to represent the entire entity?",
+                options: [
+                    "The White House issued a press release today.",
+                    "The pen is mightier than the sword.",
+                    "All hands on deck to steer the ship through the storm.",
+                    "He drank the entire bottle in one gulp."
+                ],
+                correct: 2,
+                explanation: "'All hands on deck' uses 'hands' (a part) to represent sailors (the whole), which is synecdoche."
+            },
+            {
+                id: 22,
+                subject: "Literature",
+                subjectIndex: 7,
+                question: "Within the structural architecture of a classical five-act play, the final phase where the central complications are unraveled and a new equilibrium is established after the crisis is the:",
+                options: [
+                    "Exposition",
+                    "Denouement",
+                    "Peripeteia",
+                    "Anagnorisis"
+                ],
+                correct: 1,
+                explanation: "Denouement is the resolution phase following the climax where conflicts are resolved."
+            },
+            {
+                id: 23,
+                subject: "Literature",
+                subjectIndex: 8,
+                question: "From a metrical standpoint, what specific syllable weight arrangement dictates a standard 'Trochaic' foot in English verse?",
+                options: [
+                    "An unstressed syllable followed by a stressed syllable",
+                    "Two consecutive stressed syllables",
+                    "Two consecutive unstressed syllables",
+                    "A stressed syllable followed by an unstressed syllable"
+                ],
+                correct: 3,
+                explanation: "A trochee is a stressed syllable followed by an unstressed syllable (DUM-da)."
+            },
+            {
+                id: 24,
+                subject: "Literature",
+                subjectIndex: 9,
+                question: "Which breakdown illustrates the correct phonetic accentuation and primary stress placement for the lexical term 'ONOMATOPOEIA'?",
+                options: [
+                    "o-no-ma-to-PO-ei-a",
+                    "o-no-MAT-o-poe-ia",
+                    "O-no-ma-to-poe-ia",
+                    "o-no-ma-to-poe-IA"
+                ],
+                correct: 3,
+                explanation: "Primary stress falls on the penultimate syllable: o-no-ma-to-poe-IA."
+            },
+            {
+                id: 25,
+                subject: "Literature",
+                subjectIndex: 10,
+                question: "What is a primary structural merit of adopting an Epistolary framework (a narrative told through correspondence or archival records) in a novel?",
+                options: [
+                    "It guarantees an objective, completely biased view of the plot",
+                    "It provides an intimate, immediate look into a character’s internal thoughts at the moment of action",
+                    "It speeds up the narrative pace by eliminating descriptive prose entirely",
+                    "It allows the author to break the fourth wall and lecture the reader directly"
+                ],
+                correct: 1,
+                explanation: "Epistolary form allows direct access to characters' private perspectives and immediate reactions."
+            },
+            {
+                id: 26,
+                subject: "Literature",
+                subjectIndex: 11,
+                question: "Looking historically at the evolution of theatrical traditions, the transition away from Renaissance drama toward Modern drama is distinguished primarily by:",
+                options: [
+                    "A shift from high-born tragic heroes to everyday, ordinary individuals facing systemic or psychological conflicts",
+                    "The total abandonment of stage directions and scenery",
+                    "A strict adherence to the classical three unities of time, place, and action",
+                    "The exclusive use of rhymed verse over prose dialogue"
+                ],
+                correct: 0,
+                explanation: "Modern drama often centers ordinary people and psychological or social issues rather than aristocratic tragic heroes."
+            },
+            {
+                id: 27,
+                subject: "Literature",
+                subjectIndex: 12,
+                question: "In linguistic and literary analysis, which of the following vocabulary pairs functions as exact structural synonyms?",
+                options: [
+                    "Parody and Eulogy",
+                    "Denouement and Catastrophe",
+                    "Hyperbole and Overstatement",
+                    "Soliloquy and Dialogue"
+                ],
+                correct: 2,
+                explanation: "'Hyperbole' and 'Overstatement' are synonymous: both indicate deliberate exaggeration."
+            },
+
+            // SUBJECT: Government (28-39) - Replaced with user-supplied items
+            {
+                id: 28,
+                subject: "Government",
+                subjectIndex: 1,
+                question: "In a large, culturally diverse, and multi-ethnic state, what is a major institutional demerit of implementing a highly centralized Unitary system of governance?",
+                options: [
+                    "The continuous duplication of government functions across tiers",
+                    "The tendency to neglect peripheral or minority regions due to the concentration of power at the center",
+                    "The frequent friction and jurisdictional conflict between the central government and state courts",
+                    "The slow implementation of uniform national policies during emergencies"
+                ],
+                correct: 1,
+                explanation: "A centralized unitary system can marginalize peripheral regions because decision-making is concentrated at the center."
+            },
+            {
+                id: 29,
+                subject: "Government",
+                subjectIndex: 2,
+                question: "In political theory and constitutional design, the absolute, supreme legal power within an independent territory that recognizes no higher external master is conceptualized as:",
+                options: [
+                    "Constitutionalism",
+                    "De facto authority",
+                    "Sovereignty",
+                    "Political legitimacy"
+                ],
+                correct: 2,
+                explanation: "Sovereignty denotes supreme authority within a territory, without subordination to any higher power."
+            },
+            {
+                id: 30,
+                subject: "Government",
+                subjectIndex: 3,
+                question: "To prevent an executive slide into authoritarianism under a presidential architecture, how is the principle of 'Separation of Powers' operationally maintained?",
+                options: [
+                    "Through the absolute veto power of the judiciary over executive appointments",
+                    "Through the mechanism of checks and balances exercised by each independent branch",
+                    "Through the fusion of the executive branch directly into the legislative floor",
+                    "Through periodic multi-party general elections managed by local authorities"
+                ],
+                correct: 1,
+                explanation: "Checks and balances between independent branches limit concentration of power and deter authoritarian drift."
+            },
+            {
+                id: 31,
+                subject: "Government",
+                subjectIndex: 4,
+                question: "Prior to transitioning into a fully independent Republic, what historical imperial institution served as the ultimate apex court of final appeal for British West African territories?",
+                options: [
+                    "The Supreme Court of Whitehall",
+                    "The Judicial Committee of the Privy Council",
+                    "The West African Court of Appeal (WACA)",
+                    "The High Court of Chancery"
+                ],
+                correct: 1,
+                explanation: "The Judicial Committee of the Privy Council served as the final appellate body for many British colonies."
+            },
+            {
+                id: 32,
+                subject: "Government",
+                subjectIndex: 5,
+                question: "Which of the following statements identifies the fundamental operational boundary that separates a Political Party from an organized Pressure Group?",
+                options: [
+                    "Political parties seek to influence public policy from the outside, whereas pressure groups run candidates for office",
+                    "Political parties seek to capture political power and control government, whereas pressure groups seek to influence government decisions to favor specific interests",
+                    "Political parties have formal structural rules, while pressure groups completely lack organization",
+                    "Political parties operate only during elections, while pressure groups disappear after laws are passed"
+                ],
+                correct: 1,
+                explanation: "Parties aim to win office and govern; pressure groups aim to influence those in power without necessarily holding office."
+            },
+            {
+                id: 33,
+                subject: "Government",
+                subjectIndex: 6,
+                question: "Identify the correct syllable stress pattern for the constitutional terminology: 'CONSTITUTIONALITY'.",
+                options: [
+                    "con-sti-tu-tion-AL-i-ty",
+                    "CON-sti-tu-tion-al-i-ty",
+                    "con-sti-TU-tion-al-i-ty",
+                    "con-sti-tu-tion-al-I-ty"
+                ],
+                correct: 0,
+                explanation: "The primary stress falls on the 'AL' syllable: con-sti-tu-tion-AL-i-ty."
+            },
+            {
+                id: 34,
+                subject: "Government",
+                subjectIndex: 7,
+                question: "From a historical perspective, the promulgation of the Clifford Constitution of 1922 stands as a watershed moment in Nigerian nationalist history because it initially institutionalized:",
+                options: [
+                    "The elective principle, allowing native direct representation for the first time in the Legislative Council",
+                    "A fully functional federal framework dividing the country into three distinct regions",
+                    "A completely indigenous cabinet with an African Prime Minister",
+                    "Universal adult suffrage for all men and women across the protectorate"
+                ],
+                correct: 0,
+                explanation: "The Clifford Constitution introduced the elective principle, enabling limited native representation in the Legislative Council."
+            },
+            {
+                id: 35,
+                subject: "Government",
+                subjectIndex: 8,
+                question: "When assessing constitutional typologies, what is a distinctive operational advantage that an unwritten constitution holds over a codified, written counterpart?",
+                options: [
+                    "Superior rigidity which protects minority rights from shifting political majorities",
+                    "Extreme clarity and accessibility for ordinary citizens to read in a single document",
+                    "Flexibility, allowing it to easily adapt to historic national emergencies or changing political realities through ordinary legislation",
+                    "Ability to completely eliminate the need for judicial interpretation of laws"
+                ],
+                correct: 2,
+                explanation: "Unwritten constitutions are flexible and can evolve through conventions and ordinary legislation."
+            },
+            {
+                id: 36,
+                subject: "Government",
+                subjectIndex: 9,
+                question: "What is the precise political science term for the intergenerational mechanism through which citizens learn, absorb, and internalize their civic values, biases, and structural political cultures?",
+                options: [
+                    "Political mobilization",
+                    "Political culture",
+                    "Political socialization",
+                    "Political integration"
+                ],
+                correct: 2,
+                explanation: "Political socialization refers to how political values and norms are transmitted across generations."
+            },
+            {
+                id: 37,
+                subject: "Government",
+                subjectIndex: 10,
+                question: "Which of the following legal concepts acts as an exact terminology synonym for the civic right known as the 'Franchise'?",
+                options: [
+                    "Sovereignty",
+                    "Suffrage",
+                    "Legitimacy",
+                    "Decentralization"
+                ],
+                correct: 1,
+                explanation: "'Franchise' is synonymous with 'suffrage'—the right to vote in public elections."
+            },
+            {
+                id: 38,
+                subject: "Government",
+                subjectIndex: 11,
+                question: "When contrasted directly with a stable two-party model, what is a structural demerit often attributed to a wide Multi-party system?",
+                options: [
+                    "The total disenfranchisement of minority voters",
+                    "Political instability caused by the frequent collapse of fragile coalition governments",
+                    "A complete lack of ideological choices for the electorate",
+                    "The systematic rise of totalitarian rule by a single elite class"
+                ],
+                correct: 1,
+                explanation: "Multi-party systems can produce fragile coalitions that may collapse, creating instability."
+            },
+            {
+                id: 39,
+                subject: "Government",
+                subjectIndex: 12,
+                question: "How do political scientists delineate the conceptual threshold between 'De Jure' sovereignty and 'De Facto' sovereignty?",
+                options: [
+                    "De jure is sovereignty based on military power; de facto is based on international treaties",
+                    "De jure is sovereignty recognized by law and constitutional right; de facto is sovereignty based on the actual physical control of power",
+                    "De jure applies only to democratic states; de facto applies only to military dictatorships",
+                    "De jure is temporary sovereignty; de facto is permanent and unalterable"
+                ],
+                correct: 1,
+                explanation: "De jure refers to legal recognition; de facto refers to actual control and effective authority on the ground."
+            },
+
+            // SUBJECT: Christian Religious Studies (40-50)
+            {
+                id: 40,
+                subject: "CRS",
+                subjectIndex: 1,
+                question: "Following the historic division of the Israelite kingdom, Jeroboam established golden calves at Bethel and Dan primarily to:",
+                options: [
+                    "honor the wilderness tabernacle traditions of Aaron",
+                    "prevent the northern tribes from travelling to Jerusalem to worship",
+                    "appease the military alliance of the Pharaoh of Egypt",
+                    "execute the covenant instructions of Prophet Ahijah"
+                ],
+                correct: 1,
+                explanation: "Jeroboam feared that if the citizens of the northern kingdom of Israel kept traveling to the temple in Jerusalem (capital of the southern kingdom of Judah) to sacrifice, their political allegiance would drift back to Rehoboam (1 Kings 12:26-28)."
+            },
+            {
+                id: 41,
+                subject: "CRS",
+                subjectIndex: 2,
+                question: "In the prophetic trial of power on Mount Carmel, Elijah commanded water to be poured over his offering three times to:",
+                options: [
+                    "demonstrate to the skeptical assembly that no hidden fire or deception was involved",
+                    "purify the stone altar of prior Canaanite contamination",
+                    "symbolize the dynamic agricultural powers of Yahweh",
+                    "represent the early and latter rains of Israel"
+                ],
+                correct: 0,
+                explanation: "By saturating the wood, meat, and filling the surrounding trench with water, Elijah made it physically impossible for ordinary match-striking or subterranean trickery to light the altar, ensuring the fire was clearly miraculous."
+            },
+            {
+                id: 42,
+                subject: "CRS",
+                subjectIndex: 3,
+                question: "Which of Israel's military commanders fiercely opposed King David's decision to conduct a national military census, warning that it would bring divine wrath?",
+                options: [
+                    "Amasa",
+                    "Abner",
+                    "Joab",
+                    "Benaiah"
+                ],
+                correct: 2,
+                explanation: "Joab, the pragmatic commander of David's army, protested against the census, noting that it was a prideful act displaying reliance on military numbers rather than God's covenant protection (2 Samuel 24:3)."
+            },
+            {
+                id: 43,
+                subject: "CRS",
+                subjectIndex: 4,
+                question: "The primary theological charge upon which Jesus was formally condemned to death by the Jewish Sanhedrin under High Priest Caiaphas was:",
+                options: [
+                    "His command to refuse paying tax revenues to Tiberius Caesar",
+                    "His blasphemous claim to be the Son of God",
+                    "His radical physical cleansing of the temple courts",
+                    "His flagrant violation of traditional Pharisaic Sabbath laws"
+                ],
+                correct: 1,
+                explanation: "While the Romans eventually executed Jesus on political charges of sedition, the Jewish religious council (the Sanhedrin) condemned Him under their law for blasphemy after He affirmed His identity as the Messiah and Son of God."
+            },
+            {
+                id: 44,
+                subject: "CRS",
+                subjectIndex: 5,
+                question: "In the book of Amos, the prophet directed his fiercest indictments against the wealthy elites of Samaria for:",
+                options: [
+                    "bringing unblemished animals to pagan high places",
+                    "systemic social injustice and ruthless exploitation of the poor",
+                    "refusing to support the priesthood with grain tithes",
+                    "failing to defend the city borders from Assyrian infiltration"
+                ],
+                correct: 1,
+                explanation: "Amos is the prophet of social justice. His central message condemned the wealthy ruling class who lived in luxury ('beds of ivory') while stomping upon the heads of the poor and perverting judicial integrity at the city gates."
+            },
+            {
+                id: 45,
+                subject: "CRS",
+                subjectIndex: 6,
+                question: "King Josiah's radical religious reformation in Judah was triggered by the accidental discovery of the Book of the Law in the temple by:",
+                options: [
+                    "Shaphan the scribe",
+                    "Hilkiah the high priest",
+                    "Huldah the prophetess",
+                    "Jeremiah the priest"
+                ],
+                correct: 1,
+                explanation: "During temple renovations commissioned by King Josiah, Hilkiah the high priest found the forgotten scroll of the Book of the Law (usually identified as Deuteronomy) and handed it to Shaphan the scribe (2 Kings 22:8)."
+            },
+            {
+                id: 46,
+                subject: "CRS",
+                subjectIndex: 7,
+                question: "In his Epistle to the Galatians, Apostle Paul asserted that justification before God is obtained exclusively through:",
+                options: [
+                    "scrupulous adherence to the Mosaic Decalogue",
+                    "faith in Jesus Christ, independent of the works of the Law",
+                    "systematic participation in liturgical sacraments",
+                    "performance of humanitarian works and communal charity"
+                ],
+                correct: 1,
+                explanation: "The core of Paul's theological argument in Galatians is justification by grace through faith in Christ alone. He fiercely opposed the Judaisers who taught that Gentile converts had to keep the Mosaic law (like circumcision) to be saved."
+            },
+            {
+                id: 47,
+                subject: "CRS",
+                subjectIndex: 8,
+                question: "The appointment of the seven deacons in the early Jerusalem church (Acts 6) was triggered by a dispute concerning the:",
+                options: [
+                    "neglect of Hellenistic widows in the daily distribution of food",
+                    "admissibility of uncircumcised Gentile converts into fellowship",
+                    "embezzlement of treasury funds by Ananias and Sapphira",
+                    "doctrinal shift in the preaching of Stephen"
+                ],
+                correct: 0,
+                explanation: "The Hellenists (Greek-speaking Jewish Christians) complained that their widows were being overlooked in the daily food distribution by the Hebrew-speaking believers, leading the Apostles to appoint seven men to oversee this service."
+            },
+            {
+                id: 48,
+                subject: "CRS",
+                subjectIndex: 9,
+                question: "Prophet Hosea's painful marriage to Gomer, an unfaithful wife, was a prophetic drama designed to illustrate:",
+                options: [
+                    "the absolute social dangers of marrying foreign women",
+                    "Israel's spiritual adultery and flagrant breach of her covenant with Yahweh",
+                    "the legal processes of divorce in ancient Near East cultures",
+                    "the physical barrenness that would consume Ephraim"
+                ],
+                correct: 1,
+                explanation: "Yahweh used Hosea's tragic personal marriage to a prostitute as a physical metaphor for Israel's unfaithfulness—her pursuit of pagan fertility gods (like Baal) despite God's enduring love."
+            },
+            {
+                id: 49,
+                subject: "CRS",
+                subjectIndex: 10,
+                question: "Which of the following military commanders was anointed by Elisha's messenger to completely destroy the dynasty of Ahab and eliminate Baal worship in Israel?",
+                options: [
+                    "Jehu",
+                    "Jehoahaz",
+                    "Jeroboam II",
+                    "Hazael"
+                ],
+                correct: 0,
+                explanation: "Elisha sent a young prophet to anoint Jehu, a military commander, as king over Israel, with the specific mandate to execute judgment on the house of Ahab and wipe out Jezebel's Baal system (2 Kings 9:1-7)."
+            },
+            {
+                id: 50,
+                subject: "CRS",
+                subjectIndex: 11,
+                question: "In his First Epistle to the Corinthians (Chapter 13), Paul identified the greatest and most enduring of all spiritual graces to be:",
+                options: [
+                    "Faith",
+                    "Prophecy",
+                    "Hope",
+                    "Love (Charity)"
+                ],
+                correct: 3,
+                explanation: "Paul famously concludes his discourse on spiritual gifts by declaring: 'And now abide faith, hope, love, these three; but the greatest of these is love' (1 Corinthians 13:13)."
+            }
+        ];
+
+        // Core CBT Application State
+        const state = {
+            currentIdx: 0,
+            answers: Array(50).fill(null),
+            examDuration: 20 * 60, // 20 minutes in seconds
+            secondsRemaining: 20 * 60,
+            timerInterval: null,
+            examSubmitted: false,
+            reviewMode: false,
+            outOfFocusTimer: null
+        };
+
+        const HISTORY_STORAGE_KEY = 'lawAspirantsHistory';
+
+        console.log('index.html script loaded');
+        window.onload = function() {
+            try {
+                // Randomize questions per subject for each session (subject-aware shuffle)
+                shuffleWithinSubjects();
+                initializeSubjectTabs();
+                renderQuestion();
+                renderQuestionGrid();
+                startExamTimer();
+                setupKeyboardShortcuts();
+                setupPageProtection();
+                updateAnsweredBadge();
+                renderHistoryList();
+            } catch (err) {
+                console.error('Error during window.onload:', err);
+                // Reveal a simple modal if available to notify user
+                try { showModal('Runtime Error', String(err), 'error', 'bg-rose-100 text-rose-700', 'OK', closeModal); } catch (e) {}
+            }
+        };
+
+        // Dynamic Subjects Configuration
+        const SUBJECTS = [
+            { name: "English", start: 0, end: 14, label: "Use of English" },
+            { name: "Literature", start: 15, end: 26, label: "Literature" },
+            { name: "Government", start: 27, end: 38, label: "Government" },
+            { name: "CRS", start: 39, end: 49, label: "CRS" }
+        ];
+
+        // Temporarily use minimal explanations to avoid parser errors.
+        const DETAILED_EXPLANATIONS = {
+            "Literature": new Array(12).fill(''),
+            "Government": new Array(12).fill(''),
+            "CRS": new Array(11).fill('')
+        };
+
+        function initializeSubjectTabs() {
+            const container = document.getElementById("subject-tabs-container");
+            container.innerHTML = "";
+            SUBJECTS.forEach((sub, i) => {
+                const btn = document.createElement("button");
+                btn.id = `tab-${sub.name}`;
+                btn.className = "px-4 py-2 text-xs font-bold uppercase rounded-lg border border-transparent whitespace-nowrap transition cursor-pointer";
+                btn.textContent = `${sub.label} (${sub.end - sub.start + 1})`;
+                btn.onclick = () => jumpToSubject(sub.start);
+                container.appendChild(btn);
+            });
+            updateActiveSubjectTab();
+        }
+
+        function updateActiveSubjectTab() {
+            const currentQ = QUESTIONS_DATABASE[state.currentIdx];
+            SUBJECTS.forEach(sub => {
+                const tab = document.getElementById(`tab-${sub.name}`);
+                if (!tab) return;
+                if (currentQ.subject === sub.name) {
+                    tab.className = "px-4 py-2 text-xs font-bold uppercase rounded-lg bg-amber-500 text-blue-900 border border-amber-400 shadow whitespace-nowrap transition cursor-pointer";
+                } else {
+                    tab.className = "px-4 py-2 text-xs font-bold uppercase rounded-lg bg-blue-800 text-blue-100 hover:bg-blue-700 whitespace-nowrap transition cursor-pointer";
+                }
+            });
+        }
+
+        function setupKeyboardShortcuts() {
+            document.addEventListener("keydown", function(e) {
+                if (state.examSubmitted && !state.reviewMode) return;
+                
+                // Skip if typing in calculator or modal input
+                if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA") return;
+
+                const key = e.key.toLowerCase();
+                const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+                if (key === 'printscreen' || key === 'f12' || (ctrlOrMeta && key === 'u') || (ctrlOrMeta && key === 's') || (ctrlOrMeta && key === 'p')) {
+                    e.preventDefault();
+                    return;
+                }
+
+                if (key === 'a') selectOption(0);
+                else if (key === 'b') selectOption(1);
+                else if (key === 'c') selectOption(2);
+                else if (key === 'd') selectOption(3);
+                else if (key === 'p') prevQuestion();
+                else if (key === 'n') nextQuestion();
+                else if (key === 's') confirmSubmit();
+                else if (key === 'h') showInstructions();
+            });
+        }
+
+        function setupPageProtection() {
+            document.addEventListener('contextmenu', (e) => e.preventDefault());
+            document.addEventListener('selectstart', (e) => e.preventDefault());
+            document.addEventListener('copy', (e) => e.preventDefault());
+            document.addEventListener('cut', (e) => e.preventDefault());
+            document.addEventListener('paste', (e) => e.preventDefault());
+            document.addEventListener('dragstart', (e) => e.preventDefault());
+            window.addEventListener('blur', startOutOfFocusTimer);
+            window.addEventListener('focus', cancelOutOfFocusTimer);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    startOutOfFocusTimer();
+                } else {
+                    cancelOutOfFocusTimer();
+                }
+            });
+            window.addEventListener('beforeprint', (e) => e.preventDefault());
+        }
+
+        function startOutOfFocusTimer() {
+            if (state.examSubmitted || state.reviewMode) return;
+            if (state.outOfFocusTimer) clearTimeout(state.outOfFocusTimer);
+            state.outOfFocusTimer = setTimeout(() => {
+                if (!state.examSubmitted && !state.reviewMode) {
+                    submitExam();
+                }
+            }, 10000);
+        }
+
+        function cancelOutOfFocusTimer() {
+            if (state.outOfFocusTimer) {
+                clearTimeout(state.outOfFocusTimer);
+                state.outOfFocusTimer = null;
+            }
+        }
+
+        // Jump to first question of selected subject
+        function jumpToSubject(startIdx) {
+            state.currentIdx = startIdx;
+            renderQuestion();
+            renderQuestionGrid();
+        }
+
+        function renderQuestion() {
+            const qData = QUESTIONS_DATABASE[state.currentIdx];
+            
+            // Set subject badge
+            const badge = document.getElementById("current-subject-badge");
+            const activeSub = SUBJECTS.find(s => s.name === qData.subject);
+            badge.textContent = activeSub ? activeSub.label : qData.subject;
+
+            // Set progress count
+            const progress = document.getElementById("question-progress-count");
+            progress.textContent = `Question ${qData.subjectIndex} of ${activeSub ? (activeSub.end - activeSub.start + 1) : 12}`;
+
+            // Set question stem
+            const qText = document.getElementById("question-text");
+            qText.innerHTML = `<span class="font-bold text-blue-800">${state.currentIdx + 1}.</span> ${qData.question}`;
+
+            // Render options
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            const optLabels = ["A", "B", "C", "D"];
+            qData.options.forEach((optText, i) => {
+                const isSelected = state.answers[state.currentIdx] === i;
+                const optDiv = document.createElement("div");
+                
+                // Highlight option if selected
+                let divClass = "flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition select-none ";
+                if (isSelected) {
+                    divClass += "bg-blue-50 border-blue-600 text-blue-900 ring-2 ring-blue-600/10";
+                } else {
+                    divClass += "bg-white border-slate-200 hover:bg-slate-50 text-slate-700";
+                }
+
+                // If in review mode, show correct/wrong options explicitly
+                if (state.reviewMode) {
+                    const isCorrect = qData.correct === i;
+                    if (isCorrect) {
+                        divClass = "flex items-start gap-3 p-3 rounded-lg border bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-500/20";
+                    } else if (isSelected) {
+                        divClass = "flex items-start gap-3 p-3 rounded-lg border bg-rose-50 border-rose-500 text-rose-900 ring-2 ring-rose-500/20";
+                    } else {
+                        divClass = "flex items-start gap-3 p-3 rounded-lg border border-slate-200 opacity-60 text-slate-500";
+                    }
+                }
+
+                optDiv.className = divClass;
+                optDiv.onclick = () => {
+                    if (!state.examSubmitted) {
+                        selectOption(i);
+                    }
+                };
+
+                // Option content inside div
+                let iconHtml = `<span class="flex-shrink-0 h-5 w-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold text-slate-500 bg-white">${optLabels[i]}</span>`;
+                if (isSelected) {
+                    iconHtml = `<span class="flex-shrink-0 h-5 w-5 rounded-full border-2 border-blue-600 bg-blue-600 text-white flex items-center justify-center text-xs font-bold">${optLabels[i]}</span>`;
+                }
+                if (state.reviewMode) {
+                    const isCorrect = qData.correct === i;
+                    if (isCorrect) {
+                        iconHtml = `<span class="flex-shrink-0 h-5 w-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold"><span class="material-icons text-xs">done</span></span>`;
+                    } else if (isSelected) {
+                        iconHtml = `<span class="flex-shrink-0 h-5 w-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-bold"><span class="material-icons text-xs">close</span></span>`;
+                    }
+                }
+
+                optDiv.innerHTML = `
+                    ${iconHtml}
+                    <span class="text-sm font-medium leading-relaxed">${optText}</span>
+                `;
+                optionsContainer.appendChild(optDiv);
+            });
+
+            // Set Navigation button states
+            document.getElementById("btn-prev").disabled = state.currentIdx === 0;
+            document.getElementById("btn-next").disabled = state.currentIdx === QUESTIONS_DATABASE.length - 1;
+
+            // Highlight tab
+            updateActiveSubjectTab();
+
+            // Set global percentage completion progress
+            const progressPercent = Math.round((state.answers.filter(a => a !== null).length / 50) * 100);
+            document.getElementById("global-progress-percent").textContent = `${progressPercent}%`;
+
+            // Reveal explanation if in review mode. Prefer detailed templates when present.
+            const expContainer = document.getElementById("explanation-container");
+            if (state.reviewMode) {
+                if (expContainer) expContainer.classList.remove("hidden");
+                const subjectExps = DETAILED_EXPLANATIONS[qData.subject];
+                const detailed = (subjectExps && subjectExps[qData.subjectIndex - 1]) ? subjectExps[qData.subjectIndex - 1] : qData.explanation || '';
+                document.getElementById("explanation-text").innerHTML = detailed;
+            } else {
+                if (expContainer) expContainer.classList.add("hidden");
+            }
+        }
+
+        function selectOption(optIndex) {
+            if (state.examSubmitted) return;
+            state.answers[state.currentIdx] = optIndex;
+            renderQuestion();
+            renderQuestionGrid();
+            updateAnsweredBadge();
+        }
+
+        function prevQuestion() {
+            if (state.currentIdx > 0) {
+                state.currentIdx--;
+                renderQuestion();
+                renderQuestionGrid();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIdx < QUESTIONS_DATABASE.length - 1) {
+                state.currentIdx++;
+                renderQuestion();
+                renderQuestionGrid();
+            }
+        }
+
+        function renderQuestionGrid() {
+            const container = document.getElementById("grid-container");
+            container.innerHTML = "";
+
+            for (let i = 0; i < QUESTIONS_DATABASE.length; i++) {
+                const btn = document.createElement("button");
+                btn.className = "h-9 w-9 rounded-lg font-bold text-xs flex items-center justify-center border transition cursor-pointer ";
+                btn.textContent = i + 1;
+
+                const isCurrent = i === state.currentIdx;
+                const isAnswered = state.answers[i] !== null;
+
+                if (isCurrent) {
+                    btn.className += "bg-blue-600 text-white border-blue-700 shadow-md ring-2 ring-blue-600/30";
+                } else if (isAnswered) {
+                    btn.className += "bg-emerald-600 text-white border-emerald-700 hover:bg-emerald-700";
+                } else {
+                    btn.className += "bg-slate-200 text-slate-700 border-slate-300 hover:bg-slate-300";
+                }
+
+                // In review mode, show correct/wrong coloring in grid
+                if (state.reviewMode) {
+                    const isCorrect = state.answers[i] === QUESTIONS_DATABASE[i].correct;
+                    if (isCurrent) {
+                        btn.className = "h-9 w-9 rounded-lg font-bold text-xs flex items-center justify-center border transition cursor-pointer bg-blue-600 text-white border-blue-700 ring-2 ring-blue-600/30";
+                    } else if (isCorrect) {
+                        btn.className = "h-9 w-9 rounded-lg font-bold text-xs flex items-center justify-center border transition cursor-pointer bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200";
+                    } else {
+                        btn.className = "h-9 w-9 rounded-lg font-bold text-xs flex items-center justify-center border transition cursor-pointer bg-rose-100 text-rose-800 border-rose-300 hover:bg-rose-200";
+                    }
+                }
+
+                btn.onclick = () => {
+                    state.currentIdx = i;
+                    renderQuestion();
+                    renderQuestionGrid();
+                };
+
+                container.appendChild(btn);
+            }
+        }
+
+        function updateAnsweredBadge() {
+            const count = state.answers.filter(a => a !== null).length;
+            document.getElementById("answered-badge").textContent = `${count}/50 Answered`;
+        }
+
+        function startExamTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                if (state.secondsRemaining <= 0) {
+                    clearInterval(state.timerInterval);
+                    autoSubmitExam();
+                } else {
+                    state.secondsRemaining--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(state.secondsRemaining / 60);
+            const seconds = state.secondsRemaining % 60;
+            const formatted = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById("timer-display").textContent = formatted;
+
+            // Flash red timer when under 2 minutes
+            const timerBox = document.getElementById("timer-box");
+            if (timerBox) {
+                timerBox.className = state.secondsRemaining < 120
+                    ? "px-3 py-1 rounded-md bg-red-600 border border-red-400 text-white text-center min-w-[96px] animate-pulse"
+                    : "px-3 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-800 text-center min-w-[96px]";
+            }
+        }
+
+        function confirmSubmit() {
+            const candidateNameInput = document.getElementById("candidate-name-input");
+            const enteredName = (candidateNameInput?.value || '').trim();
+
+            if (!enteredName) {
+                showModal(
+                    "Name Required",
+                    "Please enter your name before submitting the exam.",
+                    "person",
+                    "bg-amber-100 text-amber-700",
+                    "OK",
+                    () => {
+                        closeModal();
+                        candidateNameInput?.focus();
+                    }
+                );
+                return;
+            }
+
+            const unansweredCount = 50 - state.answers.filter(a => a !== null).length;
+            let msg = "Are you absolutely sure you want to finalize and submit your answers?";
+            if (unansweredCount > 0) {
+                msg = `WARNING: You have exactly ${unansweredCount} unanswered questions! Submitting now will finalize your grade. Are you sure?`;
+            }
+            
+            showModal(
+                "Final Submission",
+                msg,
+                "done_all",
+                "bg-amber-100 text-amber-700",
+                "Submit My Work",
+                () => {
+                    closeModal();
+                    submitExam();
+                }
+            );
+        }
+
+        function autoSubmitExam() {
+            showModal(
+                "Time Lapsed!",
+                "The 20-minute exam threshold has expired. The system will now lock inputs and automatically compile your academic script. Press OK to continue.",
+                "alarm_off",
+                "bg-red-100 text-red-700",
+                "OK",
+                () => {
+                    closeModal();
+                    submitExam();
+                }
+            );
+        }
+
+        function submitExam() {
+            cancelOutOfFocusTimer();
+            state.examSubmitted = true;
+            clearInterval(state.timerInterval);
+            
+            // Calculate scores
+            let score = 0;
+            const subjectAnalysis = {
+                English: { correct: 0, total: 15 },
+                Literature: { correct: 0, total: 12 },
+                Government: { correct: 0, total: 12 },
+                CRS: { correct: 0, total: 11 }
+            };
+
+            QUESTIONS_DATABASE.forEach((q, i) => {
+                if (state.answers[i] === q.correct) {
+                    score += MARKS_PER_QUESTION;
+                    subjectAnalysis[q.subject].correct++;
+                }
+            });
+
+            // Calculate metrics
+            const percent = Math.round((score / MAX_EXAM_SCORE) * 100);
+            const timeElapsed = state.examDuration - state.secondsRemaining;
+            const elMinutes = Math.floor(timeElapsed / 60);
+            const elSeconds = timeElapsed % 60;
+
+            const candidateName = (document.getElementById("candidate-name-input")?.value || '').trim() || 'Candidate';
+            const historyEntry = {
+                id: Date.now(),
+                candidateName,
+                score,
+                percent,
+                maxScore: MAX_EXAM_SCORE,
+                answers: [...state.answers],
+                timeElapsed,
+                timestamp: new Date().toLocaleString(),
+                subjectAnalysis
+            };
+
+            const existingHistory = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
+            existingHistory.unshift(historyEntry);
+            localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(existingHistory.slice(0, 15)));
+            renderHistoryList();
+
+            // Set result sheet DOM elements
+            document.getElementById("results-total-score").textContent = `${score} / ${MAX_EXAM_SCORE}`;
+            document.getElementById("results-percent-score").textContent = `${percent}% Score`;
+            document.getElementById("results-time-elapsed").textContent = `${elMinutes.toString().padStart(2, '0')}:${elSeconds.toString().padStart(2, '0')}`;
+
+            // Populate subject matrix rows
+            const tbody = document.getElementById("results-table-body");
+            tbody.innerHTML = "";
+
+            Object.keys(subjectAnalysis).forEach(subKey => {
+                const data = subjectAnalysis[subKey];
+                const accuracy = Math.round((data.correct / data.total) * 100);
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50 border-b border-slate-100";
+                
+                let subLabel = subKey;
+                if (subKey === "English") subLabel = "Use of English";
+                else if (subKey === "Literature") subLabel = "Literature-in-English";
+
+                tr.innerHTML = `
+                    <td class="p-3 font-semibold text-slate-800">${subLabel}</td>
+                    <td class="p-3 text-center text-slate-500">${data.total}</td>
+                    <td class="p-3 text-center text-slate-700 font-bold">${data.correct}</td>
+                    <td class="p-3 text-right">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${accuracy >= 50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${accuracy}%</span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Hide normal submit button
+            document.getElementById("btn-submit").style.display = "none";
+
+            // Open Results Screen modal
+            document.getElementById("results-modal").classList.remove("hidden");
+        }
+
+        function startReviewMode() {
+            // Enter review mode and stop the exam timer
+            state.reviewMode = true;
+            // Stop any running timer to freeze remaining time during review
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+            updateTimerDisplay();
+            document.getElementById("results-modal").classList.add("hidden");
+            state.currentIdx = 0;
+            renderQuestion();
+            renderQuestionGrid();
+        }
+
+        function renderHistoryList() {
+            const historyList = document.getElementById("history-list");
+            if (!historyList) return;
+
+            const history = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
+            if (history.length === 0) {
+                historyList.innerHTML = `
+                    <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-600">
+                        No history yet. Complete a mock exam and it will appear here.
+                    </div>
+                `;
+                return;
+            }
+
+            historyList.innerHTML = history.map((entry) => `
+                <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <div class="font-semibold text-slate-800">${entry.candidateName}</div>
+                            <div class="text-xs text-slate-500">${entry.timestamp}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-blue-700">${entry.score} / ${entry.maxScore}</div>
+                            <div class="text-xs text-slate-500">${entry.percent}% score</div>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-xs text-slate-500">Time: ${Math.floor(entry.timeElapsed / 60).toString().padStart(2, '0')}:${(entry.timeElapsed % 60).toString().padStart(2, '0')}</div>
+                        <button onclick="openHistoryEntry(${entry.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-3 py-2 rounded-lg transition">Open Corrections</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showHistory() {
+            renderHistoryList();
+            document.getElementById("history-modal").classList.remove("hidden");
+        }
+
+        function closeHistory() {
+            document.getElementById("history-modal").classList.add("hidden");
+        }
+
+        function openHistoryEntry(entryId) {
+            const history = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
+            const entry = history.find((item) => item.id === entryId);
+            if (!entry) return;
+
+            state.answers = [...entry.answers];
+            state.currentIdx = 0;
+            state.examSubmitted = true;
+            state.reviewMode = true;
+            state.secondsRemaining = state.examDuration;
+            // Ensure timer is stopped when viewing past corrections
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+            updateTimerDisplay();
+
+            document.getElementById("history-modal").classList.add("hidden");
+            document.getElementById("results-modal").classList.add("hidden");
+            document.getElementById("btn-submit").style.display = "none";
+
+            initializeSubjectTabs();
+            renderQuestion();
+            renderQuestionGrid();
+            updateAnsweredBadge();
+        }
+        function resetExamState() {
+            cancelOutOfFocusTimer();
+            state.currentIdx = 0;
+            state.answers = Array(50).fill(null);
+            state.secondsRemaining = state.examDuration;
+            state.examSubmitted = false;
+            state.reviewMode = false;
+
+            document.getElementById("results-modal").classList.add("hidden");
+            document.getElementById("btn-submit").style.display = "flex";
+
+            initializeSubjectTabs();
+            renderQuestion();
+            renderQuestionGrid();
+            startExamTimer();
+            updateAnsweredBadge();
+        }
+
+        // System Modal functions
+        function showModal(title, msg, icon, iconClass, actionBtnText, onActionCallback) {
+            document.getElementById("modal-title").textContent = title;
+            document.getElementById("modal-message").textContent = msg;
+            
+            const iconEl = document.getElementById("modal-icon");
+            iconEl.textContent = icon;
+            document.getElementById("modal-icon-container").className = `h-16 w-16 rounded-full mx-auto flex items-center justify-center ${iconClass}`;
+
+            const actionBtn = document.getElementById("modal-btn-action");
+            actionBtn.textContent = actionBtnText;
+            actionBtn.onclick = onActionCallback;
+
+            document.getElementById("custom-modal-overlay").classList.remove("hidden");
+        }
+
+        function closeModal() {
+            document.getElementById("custom-modal-overlay").classList.add("hidden");
+        }
+
+        // Instructions Modal functions
+        function showInstructions() {
+            document.getElementById("instructions-modal").classList.remove("hidden");
+        }
+        function closeInstructions() {
+            document.getElementById("instructions-modal").classList.add("hidden");
+        }
+
+        // Built-in basic scientific system calculator logic
+        let calcVal = "";
+        function toggleCalculator() {
+            const calc = document.getElementById("calculator-widget");
+            calc.classList.toggle("hidden");
+            if (!calc.classList.contains("hidden")) {
+                calcClear();
+            }
+        }
+        function calcNum(n) {
+            calcVal += n;
+            document.getElementById("calc-screen").textContent = calcVal;
+        }
+        function calcOp(op) {
+            // Prevent consecutive operators
+            if (calcVal === "" || ["+", "-", "*", "/"].includes(calcVal.slice(-1))) return;
+            calcVal += op;
+            document.getElementById("calc-screen").textContent = calcVal;
+        }
+        function calcClear() {
+            calcVal = "";
+            document.getElementById("calc-screen").textContent = "0";
+        }
+        function calcBack() {
+            calcVal = calcVal.slice(0, -1);
+            document.getElementById("calc-screen").textContent = calcVal === "" ? "0" : calcVal;
+        }
+        function calcEqual() {
+            try {
+                if (calcVal === "") return;
+                const result = eval(calcVal);
+                calcVal = String(result);
+                document.getElementById("calc-screen").textContent = calcVal;
+            } catch (err) {
+                document.getElementById("calc-screen").textContent = "Error";
+                calcVal = "";
+            }
+        }
+    </script>
+</body>
+</html>
